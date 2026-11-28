@@ -1,0 +1,288 @@
+PS C:\Users\admin-30343\bobathon-esilv> .venv\Scripts\python.exe scripts\lab_answers.py
+Chargement des données …
+  44,590 visites d'entraînement, 5 plis GroupKFold
+
+============================================================
+=== Q13 / Q14 — Ridge, effect of alpha ===
+============================================================
+
+Evaluating Ridge for each alpha with skore.evaluate …
+
+  alpha       | pli1    | pli2    | pli3    | pli4    | pli5    | RMSE moyen | écart-type
+  ------------------------------------------------------------------------------------------
+        0.01  | 10.6629  11.0184  10.4460  10.3204  10.5349  |  10.5965   |  0.2388
+        0.10  | 10.6629  11.0184  10.4460  10.3204  10.5349  |  10.5965   |  0.2388
+        1.00  | 10.6629  11.0184  10.4460  10.3204  10.5349  |  10.5965   |  0.2388
+       10.00  | 10.6629  11.0184  10.4460  10.3204  10.5349  |  10.5965   |  0.2388
+      100.00  | 10.6630  11.0184  10.4458  10.3205  10.5349  |  10.5965   |  0.2388
+     1000.00  | 10.6639  11.0179  10.4447  10.3210  10.5354  |  10.5966   |  0.2387
+    10000.00  | 10.6785  11.0210  10.4426  10.3316  10.5492  |  10.6046   |  0.2378
+
+  Écart max–min des RMSE moyens : 0.0081
+
+  Meilleur alpha (RMSE moyen minimal) : 100
+
+  Coefficients Ridge — alpha_petit=0.01  vs  alpha_grand=10000
+  Feature                          coef_petit   coef_grand  variation_%
+  ----------------------------------------------------------------------
+  sexM                                -0.1997      -0.0993        50.3%
+  age_at_diagnosis                    -0.9579      -0.9341         2.5%
+  age                                  1.0730       1.0522        -1.9%
+  ledd                                -0.0005      -0.0001        78.2%
+  time_since_intake_on                 1.7042       1.3058       -23.4%
+  time_since_intake_off               -0.1547      -0.1345        13.0%
+  on                                   0.4776       0.4681        -2.0%
+  off                                  0.5897       0.5938         0.7%
+
+============================================================
+=== Q19 — Importance des variables (HistGradientBoosting vs Ridge) ===
+============================================================
+
+Calcul de la permutation importance HGBR sur le pli 1 …
+
+  Classement HGBR (hausse de RMSE lors de la permutation) :
+  Rang  Feature                          Δ RMSE moy    ±   écart-type
+  --------------------------------------------------------------------
+  1     off                                  7.5827            0.1127
+  2     on                                   5.3425            0.0533
+  3     age                                  2.1900            0.0534
+  4     age_at_diagnosis                     1.7118            0.0444
+  5     time_since_intake_on                 0.2719            0.0234
+  6     ledd                                 0.0562            0.0078
+  7     time_since_intake_off                0.0038            0.0023
+  8     sexM                                 0.0030            0.0009
+
+  Classement Ridge(alpha=1) par |coef × std(variable)| :
+  Rang  Feature                          |coef×std|
+  --------------------------------------------------
+  1     age                                 12.6746
+  2     age_at_diagnosis                    10.3410
+  3     off                                  7.5347
+  4     on                                   4.3832
+  5     time_since_intake_on                 1.5170
+  6     time_since_intake_off                0.1873
+  7     ledd                                 0.1419
+  8     sexM                                 0.0974
+
+============================================================
+=== Q22 / Q23 — skrub tabular_pipeline vs DataOps ===
+============================================================
+
+(a) skrub.tabular_pipeline('regressor') …
+    RMSE par pli : [7.5734, 7.6677, 7.3274, 7.3861, 7.6373]
+    RMSE moyen   : 7.5184  ±  0.1367
+
+(b) DataOps (skrub.var + mark_as_X avec GroupKFold) …
+    RMSE par pli : [7.7262, 7.8086, 7.4165, 7.5598, 7.7475]
+    RMSE moyen   : 7.6517  ±  0.1436
+
+  Colonnes de X_op (13) :
+    Index
+    patient_id
+    cohort
+    sexM
+    gene
+    age_at_diagnosis
+    age
+    ledd
+    time_since_intake_on
+    time_since_intake_off
+    rater_id
+    on
+    off
+
+  Importance par permutation manuelle sur le pli 1 …
+  (boucle sur les colonnes, 5 répétitions, random_state=0)
+
+  RMSE baseline (pli 1, non mélangé) : 7.7465
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+C:\Users\admin-30343\bobathon-esilv\scripts\lab_answers.py:267: UserWarning: you are shuffling a 'StringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(shuffled)
+
+  Rang  Feature                               Δ RMSE moy    ±   écart-type
+  ------------------------------------------------------------------------
+  1     off                                       7.4856            0.1003
+  2     on                                        5.3527            0.0302
+  3     age                                       1.1024            0.0236
+  4     age_at_diagnosis                          0.6105            0.0082
+  5     rater_id                                  0.3512            0.0077
+  6     time_since_intake_on                      0.2465            0.0174
+  7     ledd                                      0.1147            0.0074
+  8     gene                                      0.0174            0.0007
+  9     cohort                                    0.0123            0.0024
+  10    sexM                                      0.0004            0.0005
+  11    time_since_intake_off                    -0.0009            0.0004
+  12    Index                                    -0.0043            0.0024
+  13    patient_id                               -0.0264            0.0073
+
+  Focus Index et patient_id :
+    Index                 Δ RMSE moy = -0.0043  ± 0.0024
+    patient_id            Δ RMSE moy = -0.0264  ± 0.0073
+
+============================================================
+=== Q25 — Erreurs du modèle final (TrajectoryRegressor) ===
+============================================================
+Train  : 44,590 visits, 5,576 patients
+Test   : 11,013 visits, 1,395 patients
+
+Ajustement de TrajectoryRegressor sur le pli 1 …
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1396: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X[col] = traj[col].values
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1401: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X[col] = bfeats[col].values
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1409: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["zb"] = zb
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1433: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_cm_bz"]  = bz_cm
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1434: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_cmr_bz"] = bz_cmr
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1435: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_e9_bz"]  = bz_e9
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1436: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_x_bz"]   = bz_x
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1437: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["by_T_minus_cmr"] = X["by_T"].values - bz_cmr
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1438: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["by_L_minus_z"]   = X["by_L"].values - X["by_z"].values
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1488: RuntimeWarning: divide by zero encountered in log
+  e_all  = np.where(mask_ref, np.log(y / np.where(by12_T > 0, by12_T, np.nan)), np.nan)
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1396: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X[col] = traj[col].values
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1401: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X[col] = bfeats[col].values
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1409: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["zb"] = zb
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1433: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_cm_bz"]  = bz_cm
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1434: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_cmr_bz"] = bz_cmr
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1435: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_e9_bz"]  = bz_e9
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1436: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_x_bz"]   = bz_x
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1437: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["by_T_minus_cmr"] = X["by_T"].values - bz_cmr
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1438: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["by_L_minus_z"]   = X["by_L"].values - X["by_z"].values
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1396: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X[col] = traj[col].values
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1401: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X[col] = bfeats[col].values
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1409: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["zb"] = zb
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1433: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_cm_bz"]  = bz_cm
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1434: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_cmr_bz"] = bz_cmr
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1435: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_e9_bz"]  = bz_e9
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1436: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["a_x_bz"]   = bz_x
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1437: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["by_T_minus_cmr"] = X["by_T"].values - bz_cmr
+C:\Users\admin-30343\bobathon-esilv\scripts\bob_pipeline.py:1438: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  X["by_L_minus_z"]   = X["by_L"].values - X["by_z"].values
+
+  RMSE pli 1          : 2.0928
+  Nombre de features  : 133
+
+  Tableau comparatif des pires visites
+
+  Métrique                              pires 1 %     pires 5 %        toutes
+  ----------------------------------------------------------------------------
+  % off manquant                            62.2%         59.9%         42.1%
+  % on manquant                             10.0%         13.0%         29.4%
+  % ledd manquant                           17.8%         20.9%         36.7%
+  % time_since_intake_on miss               47.8%         46.9%         45.5%
+  % time_since_intake_off miss              85.6%         84.1%         78.4%
+  médiane time_since_intake_on               1.70          1.70          1.60
+  médiane time_since_intake_off             14.20         14.60         13.80
+  % cohorte B                               21.1%         22.4%         11.2%
+  médiane ysd (ans depuis diag)              8.60          6.60          5.20
+  % age_at_diagnosis manquant                2.2%          2.7%          5.9%
+  nb visites médian du patient                 12            10            12
+  % 1re visite du patient                   14.4%         19.7%         12.5%
+  % dernière visite du patient              32.2%         22.9%         12.5%
+  médiane target                            58.50         45.25         37.60
+  quantile 10% target                       30.49         26.75         16.60
+  quantile 90% target                       85.44         67.30         60.10
+  erreur signée moyenne                   -2.2852       -1.2541        0.0664
+
+  Répartition de 'gene' (dont manquant) :
+
+    [pires 1 %]
+      (manquant)            28.9%
+      No Mutation           25.6%
+      GBA+                  25.6%
+      LRRK2+                17.8%
+      OTHER+                2.2%
+
+    [pires 5 %]
+      No Mutation           32.5%
+      (manquant)            28.5%
+      LRRK2+                18.2%
+      GBA+                  17.3%
+      OTHER+                3.6%
+
+    [toutes]
+      No Mutation           35.4%
+      (manquant)            29.3%
+      LRRK2+                17.3%
+      GBA+                  14.2%
+      OTHER+                3.8%
+
+  Top-5 rater_id parmi les pires 1 % :
+  rater_id               n (pires 1%)   part (toutes)
+  ----------------------------------------------------
+  R05                               7            2.7%
+  R01                               7            1.8%
+  R37                               5            1.7%
+  R42                               4            1.9%
+  R49                               4            1.7%
+
+  Taille pli test : 8,918 visites
+  Pires 1 % : 90 visites  (seuil absErr ≥ 8.14)
+  Pires 5 % : 446 visites  (seuil absErr ≥ 4.29)
+
+============================================================
+Durée totale : 10.2 min (614s)
+
+Résultats écrits dans : C:\Users\admin-30343\bobathon-esilv\lab_answers_output.txt
+PS C:\Users\admin-30343\bobathon-esilv>
